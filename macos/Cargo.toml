@@ -1,0 +1,12 @@
+[workspace]
+members = ["transport", "service", "clients"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+# 在 macOS 27 的 dyld 下保留链接器生成的 LINKEDIT 对齐，过程宏也会在构建时被加载。
+[profile.release]
+strip = "none"

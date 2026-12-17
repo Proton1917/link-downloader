@@ -1,0 +1,8 @@
+{
+  "Replace": {
+    "cmd/pan-engine/direct_darwin.go": "../macos/engine/direct_darwin.go",
+    "internal/queue/recovery_darwin.go": "../macos/engine/recovery_darwin.go",
+    "internal/queue/manager.go": "../build/engine-src/manager.go",
+    "internal/queue/types.go": "../build/engine-src/types.go"
+  }
+}

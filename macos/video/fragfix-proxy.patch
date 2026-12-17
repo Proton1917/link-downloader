@@ -1,0 +1,30 @@
+--- a/app/fragfix.py
++++ b/app/fragfix.py
+@@ -259,6 +259,17 @@
+     return count
+ 
+ 
++def _proxy_disconnected(exc):
++    # 代理把套接字断连包在 ProxyError 里时，沿底层异常判断是否应等待恢复。
++    for _ in range(12):
++        if isinstance(exc, (ConnectionError, TimeoutError)):
++            return True
++        if exc is None:
++            break
++        exc = getattr(exc, 'original_error', None) or exc.__cause__ or exc.__context__
++    return False
++
++
+ def probe(ydl, url, headers):
+     """再要一次原来能拿到的分片。网站忙或返回网页时也不跳片，但不能算作断网。"""
+     from yt_dlp.networking import Request
+@@ -269,7 +280,9 @@
+             return 'ok' if got and not fastdl.is_page(got) else 'down'
+     except HTTPError as exc:
+         return 'refused' if exc.status < 500 and exc.status != 429 else 'down'
+     except (SSLError, ProxyError) as exc:
++        if isinstance(exc, ProxyError) and _proxy_disconnected(exc):
++            return 'disconnected'
+         logging.getLogger(__name__).info('分片网络探测失败：%s', type(exc).__name__)
+     except (TransportError, ConnectionError, TimeoutError):
+         return 'disconnected'

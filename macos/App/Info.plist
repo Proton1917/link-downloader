@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleDisplayName</key><string>链接下载器</string>
+    <key>CFBundleName</key><string>LinkDownloader</string>
+    <key>CFBundleIdentifier</key><string>io.github.Proton1917.LinkDownloader</string>
+    <key>CFBundleExecutable</key><string>LinkDownloader</string>
+    <key>CFBundleIconFile</key><string>LinkDownloader</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>ATSApplicationFontsPath</key><string>app/fonts</string>
+    <key>NSHumanReadableCopyright</key><string>Copyright (C) 2026 MoyerZhang-Claude. macOS 版本由 Proton1917 维护。GPL-3.0</string>
+</dict>
+</plist>

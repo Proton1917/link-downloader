@@ -1,0 +1,48 @@
+--- a/types.go
++++ b/types.go
+@@ -68,5 +68,6 @@
+ 	waitSince time.Time
+ 	Crashes   int          `json:"crashes,omitempty"` // 只有上次异常退出时仍在跑的任务计数
+ 	Tracking  bool         `json:"tracking,omitempty"`
++	Writing   bool         `json:"writing,omitempty"` // 已核对单文件断点，正在续写
+ 	Outputs   []OutputFile `json:"outputs,omitempty"`
+ 	Root      string       `json:"root,omitempty"`
+--- a/manager.go
++++ b/manager.go
+@@ -779,7 +779,15 @@
+ 	j.phase = phaseDownloading
++	// 进入续写前将已通过身份核对的状态落盘，区分下载时崩溃和暂停后的外部修改。
++	resuming := src.Fetch == nil && t.Tracking && state.Started && len(t.Outputs) == 1 && t.Outputs[0].Relative == ""
++	t.Writing = resuming
+ 	m.saveLocked()
+ 	m.events.TaskUpdated(m.viewLocked(t))
+ 	m.mu.Unlock()
++	if resuming {
++		if err := m.flush(); err != nil {
++			return engine.Permanent(err)
++		}
++	}
+ 
+ 	var runErr error
+ 	if src.Fetch != nil {
+@@ -822,5 +830,6 @@
+ 		outputs := recordOutputs(partial, src.RelativeFiles, runErr != nil && src.Fetch != nil)
+ 		m.mu.Lock()
+ 		t.Outputs = outputs
++		t.Writing = false
+ 		m.mu.Unlock()
+ 	}
+@@ -1041,5 +1050,6 @@
+ 	for _, before := range t.Outputs {
+-		if now, ok := identify(partial, before.Relative, false); !ok || now != before {
++		now, ok := identify(partial, before.Relative, false)
++		if !ok || (now != before && !interruptedWrite(t, src, before, now)) {
+ 			return engine.Permanent(errors.New("下载临时文件已变动，已停止下载，请检查保存目录"))
+ 		}
+ 	}
+@@ -1076,4 +1086,5 @@
+ 	delete(m.jobs, t.ID)
++	t.Writing = false
+ 	t.Crashes = 0
+ 	cause := context.Cause(ctx)
+ 	var rc removeCause

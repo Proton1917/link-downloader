@@ -1,0 +1,35 @@
+name: macOS arm64
+
+on:
+  push:
+    branches: [macos]
+  pull_request:
+    branches: [macos]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: pan/go.mod
+          cache: false
+      - uses: astral-sh/setup-uv@v7
+      - name: 检查上游 Release
+        run: macos/upstream.sh check
+      - name: 构建原生应用并验证共享服务
+        run: macos/test.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: LinkDownloader-arm64
+          path: dist/LinkDownloader-*-macos-arm64.dmg
+          if-no-files-found: error

@@ -1,0 +1,3 @@
+# unified diff 的上下文行以单个空格引导，空行和 Go 的制表符缩进须原样保留。
+*.patch text eol=lf whitespace=-blank-at-eol,-space-before-tab
+*.sh text eol=lf
