@@ -76,7 +76,7 @@ def check_native(contents, minimum):
         raise ValueError('应用包缺少原生程序')
     limit = tuple(map(int, minimum.split('.')))
     for path in binaries:
-        subprocess.run(['lipo', '-verify_arch', 'arm64', path], check=True)
+        subprocess.run(['lipo', path, '-verify_arch', 'arm64'], check=True)
         libs = subprocess.check_output(['otool', '-arch', 'arm64', '-L', path], text=True)
         for line in libs.splitlines()[1:]:
             name = line.strip().split(' (compatibility version')[0]

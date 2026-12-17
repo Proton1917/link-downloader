@@ -20,7 +20,6 @@ for binary in linkd linkctl link-mcp; do
 done
 macos/App/build.sh
 cp build/bin/{linkctl,linkd,link-mcp,pan-engine,LinkDownloader} "$contents/MacOS/"
-for exe in "$contents"/MacOS/*; do lipo -verify_arch arm64 "$exe"; done
 ditto build/Sparkle/Sparkle.framework "$contents/Frameworks/Sparkle.framework"
 
 icons="$work/LinkDownloader.iconset"
