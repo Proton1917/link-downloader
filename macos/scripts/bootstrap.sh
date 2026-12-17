@@ -27,4 +27,3 @@ if [[ ! -d build/Sparkle/Sparkle.framework ]]; then
 fi
 codesign --verify --deep --strict build/Sparkle/Sparkle.framework
 macos/video/setup.sh
-macos/scripts/media-tools.sh

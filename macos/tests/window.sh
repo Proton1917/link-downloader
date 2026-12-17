@@ -13,7 +13,7 @@ ln -s "$contents/Resources" "$target/Resources"
 plutil -replace CFBundleIdentifier -string io.github.Proton1917.LinkDownloader.WindowFlow "$target/Info.plist"
 plutil -replace CFBundleExecutable -string WindowFlow "$target/Info.plist"
 ln -s "$contents/MacOS/linkctl" "$target/MacOS/linkctl"
-options=(-swift-version 6 -parse-as-library -target arm64-apple-macosx14.0
+options=(-swift-version 6 -parse-as-library -target "$swift_target"
     -module-cache-path "$work/modules" -F "$root/build/Sparkle" -framework Sparkle
     -Xlinker -rpath -Xlinker "$root/build/Sparkle")
 xcrun swiftc "${options[@]}" -module-name DownloaderUI -enable-testing \

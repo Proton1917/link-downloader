@@ -7,7 +7,7 @@ deno=2.9.9
 sources="$root/build/media"
 ff="$sources/ffmpeg-$version"
 js="$sources/deno-$deno"
-mkdir -p "$TMPDIR" "$sources"
+mkdir -p "$sources"
 cd "$sources"
 
 if [[ ! -f "$ff/configure" ]]; then
@@ -16,7 +16,7 @@ if [[ ! -f "$ff/configure" ]]; then
     tar -xJf ffmpeg.tar.xz
     rm ffmpeg.tar.xz
 fi
-if [[ ! -x "$ff/ffmpeg" || ! -x "$ff/ffprobe" ]]; then
+if [[ ! -x "$ff/ffmpeg" || ! -x "$ff/ffprobe" ]] || ! grep -Fq -- "$min_flag'" "$ff/ffbuild/config.mak"; then
     (
         cd "$ff"
         if [[ -f ffbuild/config.mak ]]; then
@@ -26,7 +26,7 @@ if [[ ! -x "$ff/ffmpeg" || ! -x "$ff/ffprobe" ]]; then
             --enable-static --disable-shared --disable-debug --disable-doc --disable-ffplay \
             --enable-securetransport --enable-zlib --enable-bzlib --enable-iconv \
             --enable-audiotoolbox --enable-videotoolbox --extra-libs=-liconv \
-            --extra-cflags=-mmacosx-version-min=14.0 --extra-ldflags=-mmacosx-version-min=14.0
+            --extra-cflags="$min_flag" --extra-ldflags="$min_flag"
         make -j"${MACOS_BUILD_JOBS:-6}" ffmpeg ffprobe
     )
 fi
